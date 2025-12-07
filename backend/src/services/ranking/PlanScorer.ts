@@ -5,7 +5,7 @@ import { PlanSearchFilters } from "../planService";
 import { strategies } from "./strategies/implementation";
 import { IStrategies } from "./strategies/IStrategies";
 
-class PlanScorer {
+export class PlanScorer {
   private strategies: IStrategies[] = [];
 
   constructor(strategies: IStrategies[]) {
