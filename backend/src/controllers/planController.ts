@@ -1,9 +1,11 @@
 import { Request, Response } from "express";
 import {
   getPlans,
-  handleThing,
   searchPlans,
   PlanSearchFilters,
+  recommendPlan,
+  handleMinSpeed,
+  handleMaxPrice,
 } from "../services/planService";
 import { Plan } from "../models/plan";
 
@@ -32,8 +34,10 @@ export function filteredPlans(req: Request, res: Response) {
     ? parseFloat(req.query.maxPrice as string)
     : undefined;
   const plans = getPlans();
-  const filtered = handleThing(plans, minSpeed, maxPrice);
-  res.json(filtered);
+
+  const minSpeedFiltered = handleMinSpeed(plans, minSpeed);
+  const maxPriceFiltered = handleMaxPrice(minSpeedFiltered, maxPrice);
+  res.json(maxPriceFiltered);
 }
 
 export function planSearch(req: Request, res: Response) {
@@ -62,4 +66,32 @@ export function planSearch(req: Request, res: Response) {
   const paginated = searchPlans(filters, Number(page), Number(pageSize));
 
   res.json(paginated);
+}
+
+
+export function recommend(req: Request, res: Response) {
+
+  const plans = getPlans();
+  const {
+    minPrice,
+    maxPrice,
+    minDataCap,
+    maxDataCap,
+    operator,
+    city,
+    name,
+  } = req.query;
+
+  const prefs: PlanSearchFilters = {
+    minPrice: minPrice ? Number(minPrice) : undefined,
+    maxPrice: maxPrice ? Number(maxPrice) : undefined,
+    minDataCap: minDataCap ? Number(minDataCap) : undefined,
+    maxDataCap: maxDataCap ? Number(maxDataCap) : undefined,
+    operator: operator ? String(operator) : undefined,
+    city: city ? String(city) : undefined,
+    name: name ? String(name) : undefined,
+  };
+  const ranked = recommendPlan(plans, prefs);
+
+  res.json(ranked);
 }
