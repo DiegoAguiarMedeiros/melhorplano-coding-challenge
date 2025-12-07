@@ -225,11 +225,7 @@ export function recommendPlan(
   plans: Plan[],
   prefs: PlanSearchFilters
 ): Plan[] {
-
   const ranked = PlanScorer.rank(plans, prefs);
-
-  
-
   return ranked.slice(0, 3);
 }
 

@@ -13,13 +13,7 @@ export class CityStrategy implements IStrategies {
     this.scoreWeights = scoreWeights
   }
   score(plan: Plan, prefs: PlanSearchFilters): number {
-    if (!prefs.city) {
-      console.log("CityStrategy !prefs.city", !prefs.city, 0)
-      return 0
-    };
-    console.log("CityStrategy plan.city", plan.city)
-    console.log("CityStrategy prefs.city", prefs.city)
-    console.log("CityStrategy plan.city === prefs.city ? this.scoreWeights.match : this.scoreWeights.mismatch", plan.city === prefs.city ? this.scoreWeights.match : this.scoreWeights.mismatch)
+    if (!prefs.city)return 0;
     return plan.city === prefs.city ? this.scoreWeights.match : this.scoreWeights.mismatch;
   }
 }

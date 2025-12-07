@@ -13,13 +13,7 @@ export class OperatorStrategy implements IStrategies {
       this.scoreWeights = scoreWeights
     }
   score(plan: Plan, prefs: PlanSearchFilters): number {
-    if (!prefs.operator) {
-      console.log("OperatorStrategy !prefs.operator", !prefs.operator, 0)
-      return 0
-    };
-    console.log("OperatorStrategy plan.operator", plan.operator)
-    console.log("OperatorStrategy prefs.operator", prefs.operator)
-    console.log("OperatorStrategy plan.operator === prefs.operator ? this.scoreWeights.match : this.scoreWeights.mismatch", plan.operator === prefs.operator ? this.scoreWeights.match : this.scoreWeights.mismatch)
+    if (!prefs.operator)  return 0;
     return plan.operator === prefs.operator ? this.scoreWeights.match : this.scoreWeights.mismatch;
   }
 }

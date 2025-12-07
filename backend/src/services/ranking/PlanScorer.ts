@@ -19,7 +19,6 @@ class PlanScorer {
           (sum, s) => sum + s.score(plan, prefs),
           0
         );
-        console.log("-----------------------------------------------------------")
         return { ...plan, score };
       })
       .sort((a, b) => b.score - a.score);
