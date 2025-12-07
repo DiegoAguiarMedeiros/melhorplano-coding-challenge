@@ -22,3 +22,7 @@ export async function fetchFilteredPlans(params: PlanSearchParams) {
   const { data } = await api.get("/plans/search", { params });
   return data;
 }
+export async function fetchRecommendedPlans(params: PlanSearchParams) {
+  const { data } = await api.get("/plans/recommend", { params });
+  return data;
+}

@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import api, { fetchFilteredPlans, PlanSearchParams } from "../services/api";
+import api, { fetchFilteredPlans, fetchRecommendedPlans, PlanSearchParams } from "../services/api";
 import PlanCard from "../components/PlanCard";
 import Menu from "../components/Menu";
 import Footer from "../components/Footer";
 import styles from "../styles/Home.module.scss";
+import PlanRecommendCard from "../components/PlanRecommendCard";
 
 interface Plan {
   id: number;
@@ -14,6 +15,7 @@ interface Plan {
   city: string;
   dataCap: number;
   benefits?: string[];
+  best:boolean;
 }
 
 interface PaginatedPlans {
@@ -42,6 +44,7 @@ export default function Home() {
     page: 1,
     pageSize: 5,
   });
+  const [recommend, setRecommendResult] = useState<Plan[] | null>(null);
   const [result, setResult] = useState<PaginatedPlans | null>(null);
   const [loading, setLoading] = useState(false);
   const [planNames, setPlanNames] = useState<string[]>([]);
@@ -50,6 +53,13 @@ export default function Home() {
     setLoading(true);
     fetchFilteredPlans(filters)
       .then(setResult)
+      .finally(() => setLoading(false));
+  }, [filters]);
+
+  useEffect(() => {
+    setLoading(true);
+    fetchRecommendedPlans(filters)
+      .then(setRecommendResult)
       .finally(() => setLoading(false));
   }, [filters]);
 
@@ -326,6 +336,11 @@ export default function Home() {
             <div style={{ textAlign: "center", margin: 32 }}>Carregando...</div>
           ) : result && result.plans.length > 0 ? (
             <>
+              {recommend && recommend.length > 0 && <section className={styles.planos}>
+                {recommend.map((plan, index) => (
+                  <PlanRecommendCard key={plan.id} plan={plan} />
+                ))}
+              </section>}
               <section className={styles.planos}>
                 {result.plans.map((plan) => (
                   <PlanCard key={plan.id} plan={plan} />

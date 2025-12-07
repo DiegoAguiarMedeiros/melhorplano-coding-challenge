@@ -1,4 +1,5 @@
 import { Plan } from "../models/plan";
+import PlanScorer from "./ranking/PlanScorer";
 
 export const allPlansMock: Plan[] = [
   {
@@ -218,6 +219,18 @@ export function handleThing(
       }
       return plan;
     });
+}
+
+export function recommendPlan(
+  plans: Plan[],
+  prefs: PlanSearchFilters
+): Plan[] {
+
+  const ranked = PlanScorer.rank(plans, prefs);
+
+  
+
+  return ranked.slice(0, 3);
 }
 
 export interface PlanSearchFilters {

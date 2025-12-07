@@ -6,4 +6,5 @@ export interface Plan {
   operator: string;
   city: string;
   dataCap: number; // franquia em GB
+  best?: boolean;
 }
