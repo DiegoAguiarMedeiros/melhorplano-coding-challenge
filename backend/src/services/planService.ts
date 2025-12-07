@@ -192,33 +192,28 @@ export function getAllPlans(): Plan[] {
   return allPlansMock;
 }
 
-export function handleThing(
+export function handleMinSpeed(
   plans: Plan[],
   minSpeed?: number,
-  maxPrice?: number
 ): Plan[] {
+  if (!minSpeed) {
+    return plans;
+  }
   return plans
     .filter((plan) => {
-      if (minSpeed) {
-        const speedValue = parseInt(plan.speed.replace("Mbps", ""));
-        if (speedValue < minSpeed) {
-          return false;
-        }
-      }
-      return true;
+      const speedValue = parseInt(plan.speed.replace("Mbps", ""));
+      return speedValue >= minSpeed;
     })
-    .filter((plan) => {
-      if (maxPrice && plan.price > maxPrice) {
-        return false;
-      }
-      return true;
-    })
-    .map((plan) => {
-      if (plan.price < 100) {
-        return { ...plan };
-      }
-      return plan;
-    });
+}
+export function handleMaxPrice(
+  plans: Plan[],
+  maxPrice?: number,
+): Plan[] {
+  if (!maxPrice) {
+    return plans;
+  }
+  return plans
+    .filter((plan) => (!(maxPrice && plan.price >= maxPrice)))
 }
 
 export function recommendPlan(

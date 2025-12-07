@@ -1,10 +1,11 @@
 import { Request, Response } from "express";
 import {
   getPlans,
-  handleThing,
   searchPlans,
   PlanSearchFilters,
   recommendPlan,
+  handleMinSpeed,
+  handleMaxPrice,
 } from "../services/planService";
 import { Plan } from "../models/plan";
 
@@ -33,8 +34,10 @@ export function filteredPlans(req: Request, res: Response) {
     ? parseFloat(req.query.maxPrice as string)
     : undefined;
   const plans = getPlans();
-  const filtered = handleThing(plans, minSpeed, maxPrice);
-  res.json(filtered);
+
+  const minSpeedFiltered = handleMinSpeed(plans, minSpeed);
+  const maxPriceFiltered = handleMaxPrice(minSpeedFiltered, maxPrice);
+  res.json(maxPriceFiltered);
 }
 
 export function planSearch(req: Request, res: Response) {
@@ -67,7 +70,7 @@ export function planSearch(req: Request, res: Response) {
 
 
 export function recommend(req: Request, res: Response) {
-  
+
   const plans = getPlans();
   const {
     minPrice,
